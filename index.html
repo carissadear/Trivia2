@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindQuest // Premium Trivia Experience</title>
+  <meta name="description" content="Test your intellect with MindQuest, a beautifully designed, fast-paced trivia challenge. Clean glassmorphic layout, countdown timers, and live scores.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <main class="app-container" id="app-wrapper">
+    <!-- START SCREEN -->
+    <section id="start-screen" class="screen active">
+      <h1>Mind<span class="gradient-text">Quest</span></h1>
+      <p>Embark on a rapid-fire trivia voyage. Put your knowledge to the test under pressure!</p>
+      
+      <div class="rules-card">
+        <h3>✦ Challenge Rules</h3>
+        <ul>
+          <li>You will be presented with <strong>10 random questions</strong>.</li>
+          <li>You have <strong>15 seconds</strong> to answer each question.</li>
+          <li>Correct answers turn <span style="color: var(--color-correct); font-weight: 600;">Green</span> and add points to your score.</li>
+          <li>Wrong answers turn <span style="color: var(--color-incorrect); font-weight: 600;">Red</span> and reveal the right answer.</li>
+          <li>If the timer expires, the question is marked wrong automatically.</li>
+        </ul>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary">
+        Start Quest
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <span class="progress-info" id="progress-text">Question 1 of 10</span>
+        <span class="score-counter" id="score-text">Score: 00</span>
+      </div>
+
+      <!-- Countdown Timer -->
+      <div class="timer-container">
+        <div id="timer-bar" class="timer-bar"></div>
+      </div>
+      <div id="timer-text" class="timer-text">15s remaining</div>
+
+      <!-- Question Content -->
+      <div class="question-card">
+        <h2 id="question-text">Loading question text...</h2>
+      </div>
+
+      <!-- Multiple Choices -->
+      <div class="choices-container" id="choices-grid">
+        <!-- Will be dynamically populated with buttons by JS -->
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="quiz-footer">
+        <button id="next-btn" class="btn btn-primary" style="display: none;">
+          Next Question
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="screen">
+      <h1>Quest <span class="gradient-text">Complete!</span></h1>
+      
+      <!-- Visual Radial SVG Score -->
+      <div class="score-radial-container">
+        <svg class="svg-radial">
+          <defs>
+            <linearGradient id="radial-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--color-primary)" />
+              <stop offset="100%" stop-color="var(--color-secondary)" />
+            </linearGradient>
+          </defs>
+          <circle class="radial-bg" cx="90" cy="90" r="80"></circle>
+          <circle id="radial-progress-circle" class="radial-progress" cx="90" cy="90" r="80"></circle>
+        </svg>
+        <div class="radial-text">
+          <span id="final-percentage" class="radial-percent">0%</span>
+          <span class="radial-label">Score</span>
+        </div>
+      </div>
+
+      <div id="result-badge" class="result-badge">Novice Explorer</div>
+      <p id="result-summary" class="result-summary-text">You answered 0 out of 10 questions correctly.</p>
+
+      <button id="restart-btn" class="btn btn-primary">
+        Play Again
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+      </button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
